@@ -1,0 +1,59 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "band": {
+      "type": "fl-band",
+      "settings": {
+        "dauer": 40
+      },
+      "blocks": {
+        "hinweis-1": {
+          "type": "hinweis",
+          "settings": {
+            "text": "Zwei Seiten zum Tragen"
+          }
+        },
+        "hinweis-2": {
+          "type": "hinweis",
+          "settings": {
+            "text": "Teddyfleece, Kunstfell und Teddy"
+          }
+        },
+        "hinweis-3": {
+          "type": "hinweis",
+          "settings": {
+            "text": "Jedes Teil lässt sich wenden"
+          }
+        }
+      },
+      "block_order": [
+        "hinweis-1",
+        "hinweis-2",
+        "hinweis-3"
+      ]
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "logo_position": "middle-center",
+        "menu": "flausch-haupt",
+        "menu_type_desktop": "dropdown",
+        "sticky_header_type": "on-scroll-up",
+        "show_line_separator": true,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "mobile_logo_position": "center",
+        "margin_bottom": 0,
+        "padding_top": 12,
+        "padding_bottom": 12
+      }
+    }
+  },
+  "order": [
+    "band",
+    "header"
+  ]
+}

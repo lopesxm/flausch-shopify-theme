@@ -1,0 +1,62 @@
+{%- if section.blocks.size > 0 -%}
+<div class="fl-band" style="--fl-dauer:{{ section.settings.dauer }}s">
+  <div class="fl-band__spur">
+    {%- for k in (1..2) -%}
+      <ul{% if k == 2 %} aria-hidden="true"{% endif %}>
+        {%- for j in (1..2) -%}
+          {%- for block in section.blocks -%}
+            <li{% if j == 2 %} aria-hidden="true"{% endif %}{% if k == 1 and j == 1 %} {{ block.shopify_attributes }}{% endif %}>{{ block.settings.text | escape }}</li>
+          {%- endfor -%}
+        {%- endfor -%}
+      </ul>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Flausch: faixa de avisos",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "dauer",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "label": "Segundos por volta",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hinweis",
+      "name": "Aviso",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texto",
+          "default": "Zwei Seiten zum Tragen"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flausch: faixa de avisos",
+      "blocks": [
+        {
+          "type": "hinweis"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  }
+}
+{% endschema %}

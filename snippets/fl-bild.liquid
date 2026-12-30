@@ -1,0 +1,23 @@
+{%- doc -%}
+  Mostra uma foto preenchendo o quadro, ou um desenho provisório quando ainda não há foto.
+
+  @param {image} [bild] - Foto.
+  @param {string} [sizes] - Tamanho mostrado na tela.
+  @param {string} [platz] - Nome do desenho provisório.
+  @param {boolean} [eager] - Carregar primeiro (só na abertura).
+  @param {string} [alt] - Texto alternativo.
+{%- enddoc -%}
+{%- if bild != blank -%}
+  {%- liquid
+    assign alt_text = alt | default: bild.alt
+    assign laden = 'lazy'
+    assign prio = 'auto'
+    if eager
+      assign laden = 'eager'
+      assign prio = 'high'
+    endif
+  -%}
+  {{ bild | image_url: width: 2400 | image_tag: widths: '360, 540, 750, 1100, 1500, 2000, 2400', sizes: sizes, loading: laden, fetchpriority: prio, alt: alt_text }}
+{%- else -%}
+  {{ platz | default: 'product-apparel-2' | placeholder_svg_tag }}
+{%- endif -%}

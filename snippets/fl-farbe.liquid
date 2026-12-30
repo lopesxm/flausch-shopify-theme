@@ -1,0 +1,52 @@
+{%- doc -%}
+  Devolve o tom de uma cor pelo nome em alemão.
+
+  @param {string} name - Nome da cor, como "Schwarz".
+{%- enddoc -%}
+{%- liquid
+  assign n = name | downcase | split: ' ' | first | split: '/' | first
+  case n
+    when 'schwarz'
+      echo '#1b1b1d'
+    when 'blau'
+      echo '#3f5a7d'
+    when 'navy'
+      echo '#1f2c47'
+    when 'dunkelblau'
+      echo '#1f2c47'
+    when 'creme'
+      echo '#ece3d2'
+    when 'weiß'
+      echo '#f7f6f3'
+    when 'beige'
+      echo '#d3c1a5'
+    when 'khaki'
+      echo '#8a8160'
+    when 'karamell'
+      echo '#a8703f'
+    when 'braun'
+      echo '#5e4332'
+    when 'kaffee'
+      echo '#4a352a'
+    when 'grau'
+      echo '#8b9097'
+    when 'hellgrau'
+      echo '#c5c9cd'
+    when 'dunkelgrau'
+      echo '#4c5157'
+    when 'grün'
+      echo '#4d5e49'
+    when 'oliv'
+      echo '#5f6242'
+    when 'rosa'
+      echo '#dcb0b4'
+    when 'rot'
+      echo '#8e2f35'
+    when 'weinrot'
+      echo '#5d2430'
+    when 'orange'
+      echo '#c1683a'
+    else
+      echo '#8c98a4'
+  endcase
+-%}

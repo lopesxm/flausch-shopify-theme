@@ -1,0 +1,54 @@
+<div class="fl-post{% if section.settings.bild == blank %} fl-post--solo{% endif %}">
+  {%- if section.settings.bild != blank -%}<div class="fl-bild">{% render 'fl-bild', bild: section.settings.bild, sizes: '(min-width: 750px) 50vw, 100vw' %}</div>{%- endif -%}
+  <div class="fl-post__text">
+    <h2>{{ section.settings.titel | escape }}</h2>
+    <p>{{ section.settings.text | escape }}</p>
+    {%- form 'customer', id: 'FlauschPost' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="fl-post__zeile">
+        <label class="visually-hidden" for="FlauschPost-email">E-Mail-Adresse</label>
+        <input id="FlauschPost-email" type="email" name="contact[email]" placeholder="E-Mail-Adresse" autocomplete="email" autocapitalize="off" required{% if form.errors %} aria-invalid="true" aria-describedby="FlauschPost-meldung"{% endif %}>
+        <button type="submit">Anmelden</button>
+      </div>
+      {%- if form.posted_successfully? -%}
+        <p id="FlauschPost-meldung" role="status">{{ 'newsletter.success' | t }}</p>
+      {%- elsif form.errors -%}
+        <p id="FlauschPost-meldung" role="alert">{{ form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] }}</p>
+      {%- endif -%}
+      <small>Du bekommst E-Mails zu neuen Teilen von Flausch und kannst dich jederzeit abmelden.
+        {%- if shop.privacy_policy != blank %} <a href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title }}</a>{% endif -%}
+      </small>
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Flausch: e-mail",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bild",
+      "label": "Foto (opcional)"
+    },
+    {
+      "type": "text",
+      "id": "titel",
+      "label": "Título",
+      "default": "Neues zuerst sehen"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texto",
+      "default": "Wir schreiben dir, wenn neue Wendeteile da sind."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flausch: e-mail"
+    }
+  ]
+}
+{% endschema %}

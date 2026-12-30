@@ -1,0 +1,26 @@
+{%- if product != blank -%}
+<div class="fl-leiste" role="region" aria-label="Schnell kaufen">
+  <div class="fl-leiste__name"><b>{{ product.title | escape }}</b><span data-wahl>{{ product.selected_or_first_available_variant.title | escape }}</span></div>
+  <button type="button" class="fl-knopf" data-leiste>
+    {%- if product.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+  </button>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Flausch: barra fixa",
+  "tag": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Flausch: barra fixa"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  }
+}
+{% endschema %}

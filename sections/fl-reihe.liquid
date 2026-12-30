@@ -1,0 +1,42 @@
+{%- if section.settings.kollektion.products.size > 0 or request.design_mode -%}
+<div class="fl fl-reihe">
+  <div class="fl-kopf"><h2>{{ section.settings.titel | default: section.settings.kollektion.title | escape }}</h2>
+      <div class="fl-pfeile">
+        <button type="button" class="fl-rund" data-pfeil="-1" aria-label="Zurück">{% render 'fl-icon', name: 'links' %}</button>
+        <button type="button" class="fl-rund" data-pfeil="1" aria-label="Weiter">{% render 'fl-icon', name: 'pfeil' %}</button>
+      </div>
+  </div>
+  <ul class="fl-reihe__spur">
+    {%- for produkt in section.settings.kollektion.products limit: 12 -%}
+      <li>{% render 'fl-karte', produkt: produkt, i: forloop.index0, sizes: '(min-width: 990px) 24vw, 62vw' %}</li>
+    {%- else -%}
+      {%- for i in (1..5) -%}<li>{% render 'fl-karte', i: i %}</li>{%- endfor -%}
+    {%- endfor -%}
+  </ul>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Flausch: fileira",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "kollektion",
+      "label": "Coleção"
+    },
+    {
+      "type": "text",
+      "id": "titel",
+      "label": "Título",
+      "default": "Beliebt"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flausch: fileira"
+    }
+  ]
+}
+{% endschema %}

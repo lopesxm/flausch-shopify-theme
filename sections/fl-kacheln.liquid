@@ -1,0 +1,89 @@
+<div class="fl{% if section.settings.titel == blank %} fl--eng{% endif %}">
+  {%- if section.settings.titel != blank -%}<div class="fl-kopf"><h2>{{ section.settings.titel | escape }}</h2></div>{%- endif -%}
+  <div class="fl-kacheln" style="--fl-sp:{{ section.blocks.size }}">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign bild = block.settings.bild | default: block.settings.kollektion.featured_image
+        assign ziel = block.settings.link | default: block.settings.kollektion.url | default: routes.all_products_collection_url
+      -%}
+      <a class="fl-kachel fl-auf" style="--i:{{ forloop.index0 }}" href="{{ ziel }}" {{ block.shopify_attributes }}>
+        <div class="fl-bild fl-zoom">{% render 'fl-bild', bild: bild, sizes: '(min-width: 990px) 25vw, 50vw', platz: 'collection-apparel-1' %}</div>
+        <span class="fl-kachel__name">{{ block.settings.name | default: block.settings.kollektion.title | escape }}{% render 'fl-icon', name: 'pfeil' %}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Flausch: categorias",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titel",
+      "label": "Título"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "kachel",
+      "name": "Categoria",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "kollektion",
+          "label": "Coleção"
+        },
+        {
+          "type": "image_picker",
+          "id": "bild",
+          "label": "Foto"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Nome"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flausch: categorias",
+      "blocks": [
+        {
+          "type": "kachel",
+          "settings": {
+            "name": "Damen"
+          }
+        },
+        {
+          "type": "kachel",
+          "settings": {
+            "name": "Herren"
+          }
+        },
+        {
+          "type": "kachel",
+          "settings": {
+            "name": "Westen"
+          }
+        },
+        {
+          "type": "kachel",
+          "settings": {
+            "name": "Accessoires"
+          }
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

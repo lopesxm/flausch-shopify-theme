@@ -1,0 +1,114 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title"
+        },
+        "price": {
+          "type": "price"
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "zeilen": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<ul class=\"fl-zeilen\"><li>{% render 'fl-icon', name: 'wenden' %}Beide Seiten zum Tragen</li>{% if shop.shipping_policy != blank %}<li>{% render 'fl-icon', name: 'haken' %}<a href=\"{{ shop.shipping_policy.url }}\">Versand und Lieferzeit</a></li>{% endif %}{% if shop.refund_policy != blank %}<li>{% render 'fl-icon', name: 'haken' %}<a href=\"{{ shop.refund_policy.url }}\">Rückgabe und Widerruf</a></li>{% endif %}</ul>"
+          }
+        },
+        "masse": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Größe und Maße",
+            "icon": "none",
+            "content": "",
+            "page": "groessentabelle"
+          }
+        },
+        "pflege": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Pflege",
+            "icon": "none",
+            "content": "",
+            "page": "pflege"
+          }
+        },
+        "description": {
+          "type": "description"
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "variant_picker",
+        "buy_buttons",
+        "zeilen",
+        "description",
+        "masse",
+        "pflege"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_position": "left",
+        "gallery_layout": "columns",
+        "media_size": "large",
+        "constrain_to_viewport": false,
+        "media_fit": "cover",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 16,
+        "padding_bottom": 48
+      }
+    },
+    "wenden": {
+      "type": "fl-wenden",
+      "settings": {
+        "titel": "Beide Seiten im Vergleich",
+        "seite_a": "Eine Seite",
+        "text_a": "So sieht die erste Seite aus.",
+        "seite_b": "Andere Seite",
+        "text_b": "Und so die zweite, einfach gewendet."
+      }
+    },
+    "dazu": {
+      "type": "fl-dazu",
+      "settings": {
+        "titel": "Passt dazu"
+      }
+    },
+    "disclosures": {
+      "type": "disclosures",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "leiste": {
+      "type": "fl-leiste"
+    }
+  },
+  "order": [
+    "main",
+    "wenden",
+    "dazu",
+    "disclosures",
+    "leiste"
+  ]
+}

@@ -1,0 +1,42 @@
+<div{% unless recommendations.performed %} data-empfehlung="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=8"{% endunless %}>
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="fl fl-reihe">
+      <div class="fl-kopf"><h2>{{ section.settings.titel | escape }}</h2>
+      <div class="fl-pfeile">
+        <button type="button" class="fl-rund" data-pfeil="-1" aria-label="Zurück">{% render 'fl-icon', name: 'links' %}</button>
+        <button type="button" class="fl-rund" data-pfeil="1" aria-label="Weiter">{% render 'fl-icon', name: 'pfeil' %}</button>
+      </div>
+      </div>
+      <ul class="fl-reihe__spur">
+        {%- for produkt in recommendations.products -%}
+          <li>{% render 'fl-karte', produkt: produkt, i: forloop.index0, sizes: '(min-width: 990px) 24vw, 62vw' %}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Flausch: combina com",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titel",
+      "label": "Título",
+      "default": "Passt dazu"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flausch: combina com"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,59 @@
+<div class="fl fl-fragen">
+  <h2 class="fl-t">{{ section.settings.titel | escape }}</h2>
+  <div>
+    {%- for block in section.blocks -%}
+      <details {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.frage | escape }}</summary>
+        <div>{{ block.settings.antwort }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Flausch: perguntas",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titel",
+      "label": "Título",
+      "default": "Gut zu wissen"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "frage",
+      "name": "Pergunta",
+      "settings": [
+        {
+          "type": "text",
+          "id": "frage",
+          "label": "Pergunta",
+          "default": "Frage"
+        },
+        {
+          "type": "richtext",
+          "id": "antwort",
+          "label": "Resposta",
+          "default": "<p>Antwort</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flausch: perguntas",
+      "blocks": [
+        {
+          "type": "frage"
+        },
+        {
+          "type": "frage"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,68 @@
+<div class="fl">
+  <div class="fl-kopf"><h2>{{ section.settings.titel | escape }}</h2></div>
+  <div class="fl-stoffe">
+    {%- for block in section.blocks -%}
+      <div class="fl-stoff fl-auf" style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+        <div class="fl-bild">{% render 'fl-bild', bild: block.settings.bild, sizes: '(min-width: 750px) 33vw, 78vw', platz: 'image' %}</div>
+        <h3>{{ block.settings.titel | escape }}</h3>
+        <p>{{ block.settings.text | escape }}</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Flausch: tecidos",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titel",
+      "label": "Título",
+      "default": "Der Stoff aus der Nähe"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stoff",
+      "name": "Tecido",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "bild",
+          "label": "Foto de perto"
+        },
+        {
+          "type": "text",
+          "id": "titel",
+          "label": "Nome",
+          "default": "Teddyfleece"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Texto"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flausch: tecidos",
+      "blocks": [
+        {
+          "type": "stoff"
+        },
+        {
+          "type": "stoff"
+        },
+        {
+          "type": "stoff"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3
+}
+{% endschema %}

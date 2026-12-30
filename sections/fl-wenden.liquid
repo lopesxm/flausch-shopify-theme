@@ -1,0 +1,92 @@
+{%- liquid
+  assign fotos = product.media | where: 'media_type', 'image'
+  assign bild_a = section.settings.bild_a | default: fotos[0].preview_image
+  assign bild_b = section.settings.bild_b | default: fotos[1].preview_image
+-%}
+{%- if request.page_type != 'product' or bild_b != blank -%}
+<div class="fl-wenden">
+  <div class="fl-wenden__buehne">
+    <div class="fl-wenden__blatt">
+      <div class="fl-bild">{% render 'fl-bild', bild: bild_a, sizes: '(min-width: 750px) 50vw, 100vw' %}</div>
+      <div class="fl-bild">{% render 'fl-bild', bild: bild_b, sizes: '(min-width: 750px) 50vw, 100vw', platz: 'product-apparel-1' %}</div>
+    </div>
+  </div>
+  <div class="fl-wenden__text">
+    <h2>{{ section.settings.titel | escape }}</h2>
+    <div class="fl-seiten" role="group" aria-label="Seite wählen">
+      <button type="button" data-seite="1" aria-pressed="true">{{ section.settings.seite_a | escape }}</button>
+      <button type="button" data-seite="2" aria-pressed="false">{{ section.settings.seite_b | escape }}</button>
+    </div>
+    <div class="fl-wenden__satz" aria-live="polite"><p>{{ section.settings.text_a | escape }}</p><p>{{ section.settings.text_b | escape }}</p></div>
+    {%- if section.settings.knopf != blank -%}<a class="fl-knopf" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.knopf | escape }}</a>{%- endif -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Flausch: virar a peça",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Na página de produto, sem fotos aqui, usa a 1ª foto (lado A) e a 2ª foto (lado B) do produto."
+    },
+    {
+      "type": "image_picker",
+      "id": "bild_a",
+      "label": "Foto do lado A"
+    },
+    {
+      "type": "image_picker",
+      "id": "bild_b",
+      "label": "Foto do lado B"
+    },
+    {
+      "type": "text",
+      "id": "titel",
+      "label": "Título",
+      "default": "Einmal wenden, neuer Look."
+    },
+    {
+      "type": "text",
+      "id": "seite_a",
+      "label": "Botão do lado A",
+      "default": "Glatte Seite"
+    },
+    {
+      "type": "textarea",
+      "id": "text_a",
+      "label": "Texto do lado A",
+      "default": "Glatt und schlicht, wenn du es ruhiger magst."
+    },
+    {
+      "type": "text",
+      "id": "seite_b",
+      "label": "Botão do lado B",
+      "default": "Flauschige Seite"
+    },
+    {
+      "type": "textarea",
+      "id": "text_b",
+      "label": "Texto do lado B",
+      "default": "Weicher Flor nach außen, wenn man ihn sehen soll."
+    },
+    {
+      "type": "text",
+      "id": "knopf",
+      "label": "Botão"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flausch: virar a peça"
+    }
+  ]
+}
+{% endschema %}

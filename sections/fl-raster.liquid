@@ -1,0 +1,77 @@
+<div class="fl">
+  <div class="fl-kopf">
+    <h2>{{ section.settings.titel | default: section.settings.kollektion.title | escape }}</h2>
+    <a class="fl-link" href="{{ section.settings.kollektion.url | default: routes.all_products_collection_url }}">Alle ansehen</a>
+  </div>
+  <div class="fl-raster" style="--fl-sp:{{ section.settings.spalten }}">
+    {%- if section.settings.bild != blank -%}
+      <a class="fl-raster__gross fl-auf" href="{{ section.settings.link | default: section.settings.kollektion.url | default: routes.all_products_collection_url }}">
+        <div class="fl-bild fl-zoom">{% render 'fl-bild', bild: section.settings.bild, sizes: '(min-width: 990px) 50vw, 100vw' %}</div>
+        {%- if section.settings.bildtext != blank -%}<span>{{ section.settings.bildtext | escape }}</span>{%- endif -%}
+      </a>
+    {%- endif -%}
+    {%- for produkt in section.settings.kollektion.products limit: section.settings.anzahl -%}
+      {% render 'fl-karte', produkt: produkt, i: forloop.index0 %}
+    {%- else -%}
+      {%- for i in (1..4) -%}{% render 'fl-karte', i: i %}{%- endfor -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Flausch: novidades",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "kollektion",
+      "label": "Coleção"
+    },
+    {
+      "type": "text",
+      "id": "titel",
+      "label": "Título",
+      "default": "Neu bei Flausch"
+    },
+    {
+      "type": "range",
+      "id": "anzahl",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "label": "Quantos produtos",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "spalten",
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "label": "Produtos por linha no computador",
+      "default": 3
+    },
+    {
+      "type": "image_picker",
+      "id": "bild",
+      "label": "Foto grande (opcional)"
+    },
+    {
+      "type": "text",
+      "id": "bildtext",
+      "label": "Texto na foto"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flausch: novidades"
+    }
+  ]
+}
+{% endschema %}

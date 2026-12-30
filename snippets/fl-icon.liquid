@@ -1,0 +1,15 @@
+{%- doc -%}
+  Desenhos em linha usados nos botões.
+
+  @param {string} name - Nome do desenho.
+{%- enddoc -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{%- case name -%}
+  {%- when 'wenden' -%}<path d="M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4"/>
+  {%- when 'plus' -%}<path d="M12 5v14M5 12h14"/>
+  {%- when 'pfeil' -%}<path d="M4 12h16M14 6l6 6-6 6"/>
+  {%- when 'links' -%}<path d="M20 12H4M10 6l-6 6 6 6"/>
+  {%- when 'lineal' -%}<path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v3"/>
+  {%- when 'haken' -%}<path d="M5 12.5l4.5 4.5L19 7.5"/>
+{%- endcase -%}
+</svg>

@@ -1,0 +1,14 @@
+{%- doc -%}
+  Mostra quanto falta para o frete grátis. Só aparece se o valor estiver preenchido nas configurações do tema.
+{%- enddoc -%}
+{%- if settings.fl_versand_ab != blank and cart.item_count > 0 -%}
+  {%- liquid
+    assign ziel = settings.fl_versand_ab | times: 100
+    assign rest = ziel | minus: cart.total_price
+    assign anteil = cart.total_price | times: 1.0 | divided_by: ziel | at_most: 1
+  -%}
+  <div class="fl-versand">
+    {%- if rest > 0 -%}Noch {{ rest | money }} bis zum kostenlosen Versand{%- else -%}Deine Bestellung wird kostenlos versendet{%- endif -%}
+    <div class="fl-versand__bahn"><i style="transform:scaleX({{ anteil }})"></i></div>
+  </div>
+{%- endif -%}

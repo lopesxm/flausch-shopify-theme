@@ -1,0 +1,80 @@
+{%- doc -%}
+  Cartão de produto: foto do lado A, foto do lado B, botão de virar e escolha rápida de tamanho.
+
+  @param {product} [produkt] - Produto. Sem ele, mostra um cartão provisório.
+  @param {number} [i] - Posição, para a entrada em sequência.
+  @param {string} [sizes] - Tamanho da foto na tela.
+{%- enddoc -%}
+{%- liquid
+  assign bilder = produkt.media | where: 'media_type', 'image'
+  assign sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign groesse = produkt.options_by_name['Größe']
+  assign farbe = produkt.options_by_name['Farbe']
+  assign einzeln = false
+  if produkt.has_only_default_variant or groesse == blank
+    assign einzeln = true
+  endif
+-%}
+<article class="fl-karte fl-auf" style="--i:{{ i | default: 0 | modulo: 4 }}">
+  <div class="fl-karte__rahmen">
+    <div class="fl-karte__bild fl-bild">
+      {%- if bilder.size > 0 -%}
+        {{ bilder[0] | image_url: width: 1100 | image_tag: widths: '240, 360, 540, 750, 1100', sizes: sizes, loading: 'lazy' }}
+        {%- if bilder[1] -%}
+          {{ bilder[1] | image_url: width: 1100 | image_tag: widths: '240, 360, 540, 750, 1100', sizes: sizes, loading: 'lazy' }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-apparel-2' | placeholder_svg_tag }}
+      {%- endif -%}
+    </div>
+    {%- if produkt != blank -%}
+      <div class="fl-karte__knoepfe">
+        {%- if bilder[1] -%}
+          <button type="button" class="fl-rund fl-wendeknopf" aria-pressed="false" aria-label="Andere Seite zeigen: {{ produkt.title | escape }}">
+            {%- render 'fl-icon', name: 'wenden' -%}
+          </button>
+        {%- endif -%}
+        {%- if produkt.available and einzeln == false -%}
+          <button type="button" class="fl-rund fl-plus" aria-expanded="false" aria-controls="Schnell-{{ section.id }}-{{ produkt.id }}" aria-label="Größe wählen: {{ produkt.title | escape }}">
+            {%- render 'fl-icon', name: 'plus' -%}
+          </button>
+        {%- endif -%}
+      </div>
+      {%- if produkt.available and einzeln == false -%}
+        <div class="fl-karte__schnell" id="Schnell-{{ section.id }}-{{ produkt.id }}">
+          <p data-fehler="Das hat nicht geklappt. Bitte versuche es noch einmal.">
+            {%- if farbe -%}{{ farbe.values[0] }}, {% endif -%}Größe wählen
+          </p>
+          {%- for v in produkt.variants -%}
+            {%- if farbe == blank or v.options contains farbe.values[0] -%}
+              {%- assign gr_index = groesse.position | minus: 1 -%}
+              <button type="button" data-variante="{{ v.id }}"{% unless v.available %} disabled{% endunless %}>{{ v.options[gr_index] }}</button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  <div class="fl-karte__info">
+    {%- if produkt != blank -%}
+      <h3 class="fl-karte__titel"><a href="{{ produkt.url }}">{{ produkt.title | escape }}</a></h3>
+      <div>
+        {%- if produkt.price_varies %}ab {% endif -%}
+        {{- produkt.price | money -}}
+        {%- if produkt.compare_at_price > produkt.price -%}<s>{{ produkt.compare_at_price | money }}</s>{%- endif -%}
+        {%- unless produkt.available %} · Ausverkauft{% endunless -%}
+      </div>
+      {%- if farbe.values.size > 1 -%}
+        <ul class="fl-farben" aria-label="Farben">
+          {%- for f in farbe.values limit: 5 -%}
+            {%- capture ton -%}{%- render 'fl-farbe', name: f -%}{%- endcapture -%}
+            <li><span class="fl-punkt" style="--p:{{ ton | strip }}"></span><span class="visually-hidden">{{ f }}</span></li>
+          {%- endfor -%}
+          {%- if farbe.values.size > 5 -%}<li>+{{ farbe.values.size | minus: 5 }}</li>{%- endif -%}
+        </ul>
+      {%- endif -%}
+    {%- else -%}
+      <h3 class="fl-karte__titel">Produktname</h3><div>{{ 0 | money }}</div>
+    {%- endif -%}
+  </div>
+</article>

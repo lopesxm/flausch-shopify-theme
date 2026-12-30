@@ -1,0 +1,194 @@
+{
+  "sections": {
+    "hero": {
+      "type": "fl-hero",
+      "settings": {
+        "titel": "Außen glatt.\nInnen Flausch.",
+        "text": "Dreh um, was du trägst. Beide Seiten gehen nach außen.",
+        "knopf": "Zur Kollektion",
+        "link": "shopify://collections/all"
+      }
+    },
+    "kategorien": {
+      "type": "fl-kacheln",
+      "settings": {
+        "titel": ""
+      },
+      "blocks": {
+        "kachel-1": {
+          "type": "kachel",
+          "settings": {
+            "name": "Damen",
+            "kollektion": "damen"
+          }
+        },
+        "kachel-2": {
+          "type": "kachel",
+          "settings": {
+            "name": "Herren",
+            "kollektion": "herren"
+          }
+        },
+        "kachel-3": {
+          "type": "kachel",
+          "settings": {
+            "name": "Westen",
+            "kollektion": "westen"
+          }
+        },
+        "kachel-4": {
+          "type": "kachel",
+          "settings": {
+            "name": "Accessoires",
+            "kollektion": "accessoires"
+          }
+        }
+      },
+      "block_order": [
+        "kachel-1",
+        "kachel-2",
+        "kachel-3",
+        "kachel-4"
+      ]
+    },
+    "neu": {
+      "type": "fl-raster",
+      "settings": {
+        "titel": "Neu bei Flausch",
+        "anzahl": 6,
+        "spalten": 3,
+        "kollektion": "alle-wendeteile"
+      }
+    },
+    "wenden": {
+      "type": "fl-wenden",
+      "settings": {
+        "titel": "Einmal wenden, neuer Look.",
+        "seite_a": "Glatte Seite",
+        "text_a": "Glatt und schlicht, wenn du es ruhiger magst.",
+        "seite_b": "Flauschige Seite",
+        "text_b": "Weicher Flor nach außen, wenn man ihn sehen soll.",
+        "knopf": "Alle Wendeteile",
+        "link": "shopify://collections/all"
+      }
+    },
+    "stoffe": {
+      "type": "fl-stoffe",
+      "settings": {
+        "titel": "Der Stoff aus der Nähe"
+      },
+      "blocks": {
+        "stoff-1": {
+          "type": "stoff",
+          "settings": {
+            "titel": "Teddyfleece",
+            "text": "Kurzer, dichter Flor mit weichem Griff."
+          }
+        },
+        "stoff-2": {
+          "type": "stoff",
+          "settings": {
+            "titel": "Kunstfell",
+            "text": "Längerer Flor, glatt oder mit Leo-Muster."
+          }
+        },
+        "stoff-3": {
+          "type": "stoff",
+          "settings": {
+            "titel": "Glatte Seite",
+            "text": "Schlicht, gesteppt oder in Wildlederoptik."
+          }
+        }
+      },
+      "block_order": [
+        "stoff-1",
+        "stoff-2",
+        "stoff-3"
+      ]
+    },
+    "mosaik": {
+      "type": "fl-mosaik",
+      "blocks": {
+        "teil-1": {
+          "type": "teil",
+          "settings": {
+            "titel": "Jacken",
+            "text": "Lang, kurz, mit Kapuze",
+            "link": "shopify://collections/jacken"
+          }
+        },
+        "teil-2": {
+          "type": "teil",
+          "settings": {
+            "titel": "Westen",
+            "text": "Zum Drüberziehen",
+            "link": "shopify://collections/westen"
+          }
+        }
+      },
+      "block_order": [
+        "teil-1",
+        "teil-2"
+      ]
+    },
+    "fragen": {
+      "type": "fl-fragen",
+      "settings": {
+        "titel": "Gut zu wissen"
+      },
+      "blocks": {
+        "frage-1": {
+          "type": "frage",
+          "settings": {
+            "frage": "Kann ich wirklich beide Seiten außen tragen?",
+            "antwort": "<p>Ja. Jedes Wendeteil ist so gemacht, dass du beide Seiten außen tragen kannst.</p>"
+          }
+        },
+        "frage-2": {
+          "type": "frage",
+          "settings": {
+            "frage": "Wie wende ich die Jacke?",
+            "antwort": "<p>Zieh die Ärmel nach innen durch, bis die andere Seite außen liegt. Dann die Kapuze umdrehen und schließen.</p>"
+          }
+        },
+        "frage-3": {
+          "type": "frage",
+          "settings": {
+            "frage": "Wie finde ich meine Größe?",
+            "antwort": "<p>Leg eine Jacke, die dir gut passt, flach hin und miss die Breite unter den Armen. Vergleiche den Wert mit der Größentabelle am Produkt.</p>"
+          }
+        },
+        "frage-4": {
+          "type": "frage",
+          "settings": {
+            "frage": "Ist das echtes Fell?",
+            "antwort": "<p>Nein. Wir verwenden Kunstfell. Die genaue Zusammensetzung steht am Produkt.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "frage-1",
+        "frage-2",
+        "frage-3",
+        "frage-4"
+      ]
+    },
+    "post": {
+      "type": "fl-post",
+      "settings": {
+        "titel": "Neues zuerst sehen",
+        "text": "Wir schreiben dir, wenn neue Wendeteile da sind."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "kategorien",
+    "neu",
+    "wenden",
+    "stoffe",
+    "mosaik",
+    "fragen",
+    "post"
+  ]
+}

@@ -1,0 +1,18 @@
+{%- doc -%}
+  Sugestões dentro do carrinho lateral, sem repetir o que já está nele.
+{%- enddoc -%}
+{%- liquid
+  assign im_korb = cart.items | map: 'product_id'
+  assign n = 0
+-%}
+{%- if cart.item_count > 0 and settings.fl_korb_kollektion.products.size > 0 -%}
+  {%- capture liste -%}
+    {%- for p in settings.fl_korb_kollektion.products -%}
+      {%- unless im_korb contains p.id or p.available == false or n >= 2 -%}
+        {%- assign n = n | plus: 1 -%}
+        <li><a href="{{ p.url }}"><span class="fl-bild">{% render 'fl-bild', bild: p.featured_image, sizes: '56px' %}</span><span>{{ p.title | escape }}</span><span>{{ p.price | money }}</span></a></li>
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if n > 0 -%}<div class="fl-dazu"><h3>Passt dazu</h3><ul>{{ liste }}</ul></div>{%- endif -%}
+{%- endif -%}
